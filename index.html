@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Partner!! 🎉</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+body {
+    background: linear-gradient(
+        -45deg,
+        #2e0249,
+        #570a57,
+        #140029,
+        #4c1d95,
+        #831843
+    );
+    background-size: 400% 400%;
+    animation: bgAnimation 20s ease infinite;
+   color: #f3e8ff;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 20px 10px;
+    overflow-x: hidden;
+}
+
+
+        /* --- SCREEN CONTAINERS --- */
+        .screen {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+           justify-content: center;
+              margin: 0 auto;
+
+    animation: fadeIn 0.6s ease-in-out;
+        }
+      @keyframes bgAnimation{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hide screens by default */
+        #screen-2, #main-gift-screen {
+            display: none;
+        }
+
+        /* --- BUTTONS & INPUTS --- */
+        .btn {
+            background: linear-gradient(135deg, #a855f7, #7e22ce);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn:hover{
+    transform:translateY(-4px) scale(1.05);
+    background:linear-gradient(135deg,#c084fc,#9333ea);
+    box-shadow:0 15px 30px rgba(168,85,247,.5);
+}
+
+        /* --- SCREEN 1 & 2 CARDS --- */
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            width: 100%;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* --- SCREEN 3: MEMORY CHAIN --- */
+        .chain-container {
+            position: relative;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .chain-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: repeating-linear-gradient(to bottom, #c084fc 0, #c084fc 10px, transparent 10px, transparent 20px);
+            z-index: 1;
+            transform: translateX(-50%);
+        }
+
+        .chain-item {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            position: relative;
+            z-index: 2;
+            color: #f3e8ff;
+            width: 100%;
+        }
+
+    .chain-item img {
+
+background:white;
+padding:8px;
+border-radius:8px;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.4);
+
+transform:rotate(-2deg);
+
+transition:.4s;
+
+display:block;
+margin:0 auto;
+
+max-width:100%;
+height:auto;
+
+}
+.chain-item img:hover {
+
+transform:
+scale(1.05)
+rotate(2deg);
+
+}
+  
+        /* --- CHAT BUBBLES BASE STYLES --- */
+        .chat-bubble {
+            padding: 10px 15px;
+            border-radius: 18px;
+            text-align: left;
+            font-size: 0.95rem;
+            margin: 6px 0;
+            display: inline-block;
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+
+        .chat-bubble.me {
+            background: #7e22ce;
+            color: #ffffff;
+            float: right;
+            clear: both;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-bubble.anusha {
+            background: #3b0764;
+            color: #e9d5ff;
+            float: left;
+            clear: both;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #6b21a8;
+        }
+
+        /* --- FLOATING CHAT SECTION WRAPPER --- */
+       .chat-container-wrapper{
+    position:relative;
+    overflow:hidden;
+    padding:25px;
+    border-radius:20px;
+
+    background:linear-gradient(
+        135deg,
+        rgba(110,45,160,.35),
+        rgba(70,20,120,.45)
+    );
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+        /* Side-by-Side Grid for Chat Screenshots */
+       .chat-images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    width: 100%;
+}
+      .chat-frame{
+    padding:5px;
+    border-radius:18px;
+    background:linear-gradient(45deg,#ff7eb3,#a855f7,#6366f1,#06b6d4,#ff7eb3);
+    background-size:300% 300%;
+    animation:frameGlow 6s linear infinite;
+}
+
+.chat-frame img{
+    width:100%;
+    display:block;
+    border-radius:14px;
+}
+
+@keyframes frameGlow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.chat-images-grid img {
+    width: 100%;
+    height: auto;
+    padding: 5px;
+    border-radius: 18px;
+    cursor: pointer;
+
+    background: linear-gradient(
+        45deg,
+        #ff7eb3,
+        #a855f7,
+        #6366f1,
+        #06b6d4,
+        #ff7eb3
+    );
+
+    background-size: 300% 300%;
+    animation: frameGlow 6s linear infinite;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    transition: transform .3s ease;
+}
+
+.chat-images-grid img:hover {
+    transform: scale(1.05);
+}
+
+@keyframes frameGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.chat-images-grid img:hover {
+    transform: scale(1.04);
+}
+
+@media (max-width: 600px) {
+    .chat-images-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+      .chat-container-wrapper h4,
+.chat-container-wrapper .chat-images-grid,
+.chat-container-wrapper .chat-bubble{
+    position:relative;
+    z-index:2;
+}
+
+        /* Floating Bubbles Styling */
+        .floating-bubble{
+    position:absolute;
+    bottom:-80px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(6px);
+    animation:float 12s linear infinite;
+}
+
+.bubble-1{
+    width:25px;
+    height:25px;
+    left:8%;
+    animation-delay:0s;
+}
+
+.bubble-2{
+    width:40px;
+    height:40px;
+    left:28%;
+    animation-delay:2s;
+}
+
+.bubble-3{
+    width:18px;
+    height:18px;
+    left:50%;
+    animation-delay:5s;
+}
+
+.bubble-4{
+    width:55px;
+    height:55px;
+    left:75%;
+    animation-delay:3s;
+}
+
+.bubble-5{
+    width:35px;
+    height:35px;
+    left:92%;
+    animation-delay:7s;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) scale(.5);
+opacity:0;
+}
+
+20%{
+opacity:.5;
+}
+
+100%{
+transform:translateY(-700px) scale(1.3);
+opacity:0;
+}
+
+}
+
+        /* --- AWARDS SECTION --- */
+        .awards-section { width: 100%; margin: 30px 0; }
+        .award-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(126, 34, 206, 0.4));
+            border: 2px solid #c084fc;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 15px 0;
+            backdrop-filter: blur(5px);
+            text-align: left;
+        }
+
+        .award-card h3 { color: #f3e8ff; margin-bottom: 8px; }
+        .award-card p { color: #ddd6fe; font-size: 0.95rem; line-height: 1.4; }
+
+        /* --- INTERACTIVE QUESTION CARD --- */
+        .question-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .color-options { display: flex; justify-content: space-around; margin-top: 20px; }
+        .color-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .color-btn:hover { transform: scale(1.05); }
+        #btn-color1 { background-color: #e11d48; }
+        #btn-color2 { background-color: #2563eb; }
+
+      .heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:25px;
+    animation:heartMove 12s linear infinite;
+    opacity:.4;
+    pointer-events:none;
+}
+
+.heart:nth-child(1){
+    left:10%;
+}
+.heart:nth-child(2){
+    left:30%;
+    animation-delay:3s;
+}
+.heart:nth-child(3){
+    left:55%;
+    animation-delay:6s;
+}
+.heart:nth-child(4){
+    left:75%;
+    animation-delay:2s;
+}
+.heart:nth-child(5){
+    left:90%;
+    animation-delay:5s;
+}
+
+
+@keyframes heartMove{
+
+0%{
+transform:translateY(0);
+opacity:0;
+}
+
+30%{
+opacity:.7;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+
+.chain-item img:hover{
+
+transform:
+scale(1.05)
+rotate(2deg);
+
+}
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: WELCOME SCREEN -->
+   <div id="screen-1" class="screen">
+    <h1>Hey Partner! 💜</h1>
+        <div class="card">
+            <p style="font-size: 1.1rem; line-height: 1.5;">I made a little gift just for you Hope you like it!!🥰🥰</p>
+            <button class="btn" onclick="nextScreen(2)">Enter Experience ✨</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: SNEAKY UNLOCK SCREEN -->
+<div id="screen-2" class="screen">
+    <h2 style="color: #c084fc; margin-top: 30px;">Security Check 🔒</h2>
+    <div class="card" style="position: relative; min-height: 220px; overflow: hidden;">
+        <p style="margin-bottom: 15px;">Think you can easily unlock your birthday surprise? Prove it! 😜</p>
+
+        <!-- The Sneaky Trick Button -->
+        <button class="btn" id="trick-btn" onmouseover="runAway()" onclick="checkAttempts()">Unlock Gift 🎁</button>
+        
+        <p id="trick-hint" style="margin-top: 20px; font-size: 0.85rem; color: #f472b6; min-height: 20px;"></p>
+    </div>
+</div>
+
+    <!-- SCREEN 3: MAIN GIFT SCREEN -->
+    <div id="main-gift-screen" class="screen">
+        <h2 style="font-size: 2rem; color: #f3e8ff; margin-top: 20px;">🥳Happiest B'day dear Bestieeee!🥳🥳 🎂✨</h2>
+
+        <!-- MEMORY CHAIN -->
+        <div class="chain-container">
+
+            <!-- Item 1: School Photo -->
+            <div class="chain-item">
+                <img src="https://i.postimg.cc/wv42fhyW/school.jpg" alt="School Memory">
+                <p>Back in school days! Missing these times with you 🏫💜.<br>
+                It was the one and only image in which we are sitting together.<br>
+                You know I hate it, I hate that I don't even have your pic's with me.<br>
+                I envy the people around me cuz they at least have what I desperately wanted... I feel like "why am I like this", even thinking about what I should have done 😓</p>
+            </div>
+
+            <!-- Item 2: Floating Chat Section with Side-by-Side Screenshots -->
+            <div class="chain-item chat-container-wrapper">
+                <!-- Floating Bubbles Layer -->
+                <div class="floating-bubble bubble-1"></div>
+                <div class="floating-bubble bubble-2"></div>
+                <div class="floating-bubble bubble-3"></div>
+                <div class="floating-bubble bubble-4"></div>
+              <div class="floating-bubble bubble-5"></div>
+
+                <h4 style="color:#c084fc; margin-bottom:15px; position: relative; z-index: 2;">Our Daily Conversations 💬</h4>
+
+                <div style="position: relative; z-index: 2; display: flex; flex-direction: column; width: 100%;">
+                    <!-- Text Chat Bubbles -->
+                    <div style="width: 100%;">
+                        <div class="chat-bubble anusha">We are always like this I think..</div>
+                        <div class="chat-bubble me">Nope, distance means we operate on chaos time zones. Don't you think so too</div>
+                        <div class="chat-bubble anusha">Fair. not Fair 😂❤️</div>
+                    </div>
+
+                    <!-- Side-by-Side Chat Screenshots Grid -->
+                    <div class="chat-images-grid">
+
+    <div class="chat-frame">
+        <img src="https://i.postimg.cc/W4hPY7t7/uu.jpg" alt="Chat 1">
+    </div>
+
+    <div class="chat-frame">
+        <img src="https://i.postimg.cc/SN0XCDDt/mag.jpg" alt="Chat 2">
+    </div>
+
+    <div class="chat-frame">
+        <img src="https://i.postimg.cc/SKJp1GJF/Whats-App-Image-2026-07-11-at-19.jpg" alt="Chat 3">
+    </div>
+
+    <div class="chat-frame">
+        <img src="https://i.postimg.cc/25Vf9xVN/Whats-App-Image-2026-07-11.jpg" alt="Chat 3">
+    </div>
+
+    <div class="chat-frame">
+        <img src="https://i.postimg.cc/FK7QCx1n/Whats-App-Image-2026-07-11-at-19-48-10.jpg" alt="Chat 4">
+    </div>
+<p><i>
+You were always there when I feel low, sad, happy or confused about what to do.
+You were always there for me when I wanted help. Even when I lost hope in myself,
+you lifted my courage, encouraged me, guided me and you are actually a great person.
+I'm sooo glad that I met you.
+</i></p>
+
+</div> <!-- closes chat-images-grid -->
+
+</div> <!-- ADD THIS: closes chat-container-wrapper -->
+            </div>
+
+            <!-- Item 3: Cutie Photo -->
+            <div class="chain-item">
+                <img src="https://i.postimg.cc/F7YnpDGH/cutie-Copy.jpg" alt="Cutie Memory">
+                <p>Look at this cutie! Another iconic memory unlocked. 💖✨</p>
+            </div>
+
+            <!-- Item 4: Memory Photo -->
+            <div class="chain-item">
+                <img src="https://i.postimg.cc/RVtrt0yT/Whats-App-Image-2026-07-10-at-19-26-10.jpg" alt="Memory Photo">
+                <p>I don't know what to say... 🥺✨</p>
+            </div>
+
+            <!-- Item 5: School Talk Photo -->
+            <div class="chain-item">
+                <img src="https://i.postimg.cc/YqRKpPWX/u-i-Copy.jpg" alt="Memory Photo">
+                <p>Do you remember how we used to talk in school? 🤔💭</p>
+            </div>
+
+            <!-- Item 6: Anu Cutie Photo -->
+            <div class="chain-item">
+                <img src="https://i.postimg.cc/5NbWWJ6q/anu-ctuie-Copy.jpg" alt="Memory Photo">
+                <p>What do you think about this image? ✨</p>
+            </div>
+
+        </div>
+
+              <div class="award-card">
+
+<h3>💜 Our Friendship Journey</h3>
+
+<p id="counter">
+Calculating memories...
+</p>
+
+</div>
+
+        <!-- AWARDS SECTION -->
+        <div class="awards-section">
+            <div class="award-card">
+                <h3>🥇 Only For You Award 🥳</h3>
+                <p>From sharing school memories and endless laughter to standing by each other through every phase of life, you've always been one of the most important people to me. I actually never thought you could become this close to me.</p>
+            </div>
+        </div>
+
+    
+      <!-- INTERACTIVE QUESTION CARD -->
+
+<div class="question-card">
+
+<h2 style="color:#c084fc;">
+💌 One Last Surprise
+</h2>
+
+<p>
+You reached the end... but our memories continue ❤️
+</p>
+
+<button class="btn" onclick="finalSurprise()">
+Open My Message 💜
+</button>
+
+</div>
+
+    <!-- Response text that displays without changing website background/colors -->
+    <p id="color-choice-result" style="margin-top: 15px; color: #e9d5ff; font-weight: bold; display: none;"></p>
+</div>
+      <div class="heart">💜</div>
+<div class="heart">✨</div>
+<div class="heart">💖</div>
+<div class="heart">🌸</div>
+<div class="heart">⭐</div>
+
+
+    <!-- JAVASCRIPT FOR SCREEN SWITCHING -->
+    <script>
+      let attempts = 0;
+
+function nextScreen(screenNumber) {
+    document.getElementById('screen-1').style.display = 'none';
+    document.getElementById('screen-2').style.display = 'none';
+    document.getElementById('main-gift-screen').style.display = 'none';
+
+    if (screenNumber === 2) {
+        document.getElementById('screen-2').style.display = 'flex';
+    } else if (screenNumber === 3) {
+        document.getElementById('main-gift-screen').style.display = 'flex';
+    }
+}
+
+function runAway() {
+    const btn = document.getElementById('trick-btn');
+    const hint = document.getElementById('trick-hint');
+
+    // Only trick her 4 times before letting her click it
+    if (attempts < 4) {
+        btn.style.position = 'absolute';
+        
+        // Calculate random position inside the card container
+        const randomX = Math.floor(Math.random() * 180) - 90;
+        const randomY = Math.floor(Math.random() * 100) - 50;
+
+        btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        attempts++;
+
+        // Humorous teasing messages as she chases it
+        const messages = [
+            "Oops! Too slow! 😜",
+            "Nice try! Catch me if you can! 🏃‍♀️",
+            "You really thought it was that easy? 😂",
+            "Okay, okay... last chance! Go for it!"
+        ];
+        hint.innerText = messages[attempts - 1];
+    }
+}
+
+function checkAttempts() {
+    // If she successfully clicks it after the pranks, unlock the main gift screen!
+    if (attempts >= 4) {
+        nextScreen(3);
+    } else {
+        // If she clicks super fast on mobile on attempt #1, trigger runaway
+        runAway();
+    }
+}
+
+function chooseColor(color) {
+    const resultText = document.getElementById('color-choice-result');
+    resultText.style.display = 'block';
+
+    if (color === "Crimson red ❤️") {
+        document.body.style.background =
+            "linear-gradient(135deg, #8B0000, #DC143C, #4B0000)";
+        resultText.innerHTML = " You picked Red!";
+    } else {
+        document.body.style.background =
+            "linear-gradient(135deg, #000080, #1E3A8A, #020024)";
+        resultText.innerHTML = "💙 You picked Blue!";
+    }
+}
+      let startDate = new Date("2019-07-28");
+
+
+    function updateCounter() {
+
+    let counter = document.getElementById("counter");
+
+    if (!counter) return;
+
+    let now = new Date();
+
+    let days = Math.floor(
+        (now - startDate) / (1000 * 60 * 60 * 24)
+    );
+
+    counter.innerHTML = "💜 Together for " + days + " days";
+}
+ 
+function finalSurprise(){
+
+document.body.innerHTML=`
+
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2e0249,#570a57);
+color:white;
+text-align:center;
+padding:30px;
+animation:fadeIn 1s;
+">
+
+<div>
+
+<h1 style="font-size:55px;">
+Happy Birthday Partner 💜
+</h1>
+
+<p style="
+font-size:22px;
+margin-top:20px;
+line-height:1.8;
+">
+
+Thank you for being my best friend.
+
+Distance never changed us.
+
+From school days...
+
+to endless chats...
+
+to today's memories...
+
+You'll always be my favourite person.
+
+❤️
+
+</p>
+
+<h2 style="margin-top:40px;">
+From childhood friends to friens forever  ♾️
+</h2>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+      
+</script>
+      
+
+</body>
+</html>
